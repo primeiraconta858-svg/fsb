@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FSB · Fut Soccer Brasil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--y:#FFD400;--b:#1553d6;--w:#f4f6fa;--bg:#07090d;--panel:#0e121a;--line:#222937;--mut:#8a93a6;--ok:#22c55e;--no:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(21,83,214,.28),transparent 55%),var(--bg);color:var(--w);font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5}
+.app{max-width:640px;margin:0 auto;padding:0 18px 48px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:28px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:12px}
+.fsb{font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:2px;background:var(--y);color:#000;padding:0 10px;line-height:1.5;border-radius:3px}
+.brand span{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tag{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+h1,h2,.q,.num{font-family:"Barlow Condensed",Impact,Arial,sans-serif;text-transform:uppercase}
+h1{font-size:3rem;line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:.5px}
+h1 em{font-style:normal;color:var(--y)}
+.lead{color:var(--mut);margin:0 0 28px;max-width:480px}
+.modes{border-top:1px solid var(--line)}
+.mode{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;color:var(--w);border:0;border-bottom:1px solid var(--line);padding:20px 4px;text-align:left;cursor:pointer;font:inherit;transition:padding .15s,background .15s}
+.mode b{display:block;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:1.5rem;text-transform:uppercase;letter-spacing:1px}
+.mode span{color:var(--mut);font-size:.88rem}
+.mode em{font-style:normal;color:var(--y);font-size:1.4rem}
+.mode:hover{background:var(--panel);padding-left:16px}
+.recs{display:flex;gap:32px;margin-top:28px}
+.recs div{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.recs b{display:block;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:2rem;color:var(--w);letter-spacing:0}
+.stats{display:flex;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.stat{flex:1;padding:10px 14px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:1.6rem;color:var(--w);letter-spacing:1px;line-height:1.2}
+.prog{height:2px;background:var(--line);margin:14px 0 30px}
+.prog i{display:block;height:100%;background:var(--y);width:100%;transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:6px 0;margin-bottom:10px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.chip{color:var(--y)}
+.chip+.chip::before{content:"/";color:var(--mut);margin:0 10px}
+.chip.w{color:var(--mut)}
+.q{font-size:2.1rem;line-height:1.1;margin:0 0 26px;font-weight:700;letter-spacing:.3px}
+.q em{font-style:normal;color:var(--y)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:16px;background:var(--panel);color:var(--w);border:1px solid var(--line);border-radius:6px;padding:15px 16px;font:inherit;font-weight:500;font-size:1rem;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.opt i{font-style:normal;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-weight:700;font-size:1.1rem;color:var(--mut);width:18px}
+.opt:hover:not(:disabled){border-color:var(--y);background:#141a25}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:rgba(34,197,94,.14)}
+.opt.ok i{color:var(--ok)}
+.opt.no{border-color:var(--no);background:rgba(239,68,68,.14)}
+.opt.no i{color:var(--no)}
+.btn{display:block;width:100%;background:var(--y);color:#000;border:0;border-radius:4px;padding:15px;font:inherit;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;cursor:pointer;margin-top:18px}
+.btn:hover{background:#fff}
+.btn.ghost{background:none;color:var(--w);border:1px solid var(--line);margin-top:10px}
+.btn.ghost:hover{border-color:var(--y);background:none}
+.center{text-align:center}
+.num{font-size:6rem;font-weight:800;color:var(--y);line-height:1;margin:10px 0}
+.hide{display:none}
+h2{font-size:2.2rem;margin:0 0 18px;font-weight:800}
+.seasons{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}
+.seasons button{flex:1 0 42px;background:none;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:7px 0;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.seasons button:hover{border-color:var(--y);color:var(--w)}
+.seasons button.on{background:var(--y);border-color:var(--y);color:#000}
+input{width:100%;padding:13px 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--w);font:inherit}
+input:focus{outline:none;border-color:var(--y)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.row span{color:var(--mut)}
+.row b{font-weight:600;text-align:right}
+@media(max-width:480px){h1{font-size:2.4rem}.q{font-size:1.7rem}}
+.recs{flex-wrap:wrap;gap:18px 30px}.recs b{font-size:1.6rem}#comps button{flex:1 0 auto;padding:10px 14px}
+.me{display:flex;gap:22px;align-items:flex-end;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px 16px;margin-bottom:24px}.me small{display:block;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.me b{font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:2.6rem;color:var(--y);line-height:1}.nick{flex:1}.row.mine{background:rgba(255,212,0,.1)}.row.mine span{color:var(--w)}#rnote{color:var(--mut);font-size:.85rem;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div class="app">
+<nav onclick="go('home');stop()"><div class="brand"><div class="fsb">FSB</div><span>Fut Soccer Brasil</span></div><div class="tag">18 temporadas</div></nav>
+
+<div id="home">
+<h1>Quanto você sabe sobre os <em>campeões</em>?</h1>
+<p class="lead">Teste seu conhecimento sobre todas as taças das 18 temporadas, ou consulte a galeria completa.</p>
+<div class="me"><div><small>Sua pontuação</small><b id="tot">0</b></div><div class="nick"><small>Seu nome no ranking</small><input id="nick" maxlength="16" placeholder="Digite seu apelido" oninput="setName()" onchange="sync()"></div></div>
+<div class="modes" id="modes"></div>
+</div>
+
+<div id="rank" class="hide"><h2>Ranking geral</h2><p id="rnote"></p><div id="rlist"></div><button class="btn ghost" onclick="go('home')">Voltar</button></div>
+
+<div id="pick" class="hide"><h2>Escolha a competição</h2><div class="seasons" id="comps"></div><button class="btn ghost" onclick="go('home')">Voltar</button></div>
+
+<div id="game" class="hide">
+<div class="stats"><div class="stat">Acertos<b id="sc">0</b></div><div class="stat">Sequência<b id="st">0</b></div><div class="stat"><span id="l3"></span><b id="v3"></b></div></div>
+<div class="prog"><i id="pg"></i></div>
+<div class="chips" id="chips"></div>
+<p class="q" id="q"></p>
+<div class="opts" id="opts"></div>
+<div class="hide" id="foot"><button class="btn" id="next" onclick="nextQ()">Próxima</button></div>
+</div>
+
+<div id="end" class="hide center">
+<div class="tag">Fim de jogo</div>
+<div class="num" id="fs"></div><p class="lead" style="margin:0 auto 10px" id="msg"></p>
+<button class="btn" id="again">Jogar de novo</button><button class="btn ghost" onclick="go('home')">Menu</button>
+</div>
+
+<div id="hall" class="hide">
+<h2>Galeria de campeões</h2>
+<input id="search" placeholder="Buscar time ou seleção" oninput="renderHall()">
+<div class="seasons" id="seasons"></div><div id="list"></div>
+<button class="btn ghost" onclick="go('home')">Voltar</button>
+</div>
+</div>
+
+<script>
+const raw=`1.0
+Copa Volkswagen - Flamengo
+Estaduais - CSA
+Brasileirão Série A - Corinthians
+Brasileirão Série B - Vasco
+Copa Do Brasil - Internacional
+Libertadores - Avai
+Sul-Americana - Santos
+2.0
+Brasileirão Série A - Cruzeiro
+Brasileirão Série B - Portuguesa
+Copa Do Brasil - Cruzeiro
+Libertadores - Figueirense
+Sul-Americana - Chapecoense
+SuperCopa - Cruzeiro
+Recopa - Chapecoense
+Mundial - Chapecoense
+Copa Do Mundo - Polônia
+3.0
+Flórida Cup - Vitória
+Estadual - Santos
+Brasileirão Série A - Vasco
+Brasileirão Série B - Náutico
+Libertadores - Palmeiras
+Sul-Americana - Juventude
+Copa Do Brasil - Santos
+SuperCopa - Santos
+Recopa - Juventude
+Mundial - Santos
+4.0
+Flórida Cup - Internacional
+Estadual - Cruzeiro
+Brasileirão Série A - Goiás
+Brasileirão Série B - São Paulo
+Libertadores - Santos
+Sul-Americana - Atlético Mineiro
+Copa Do Brasil - Bahia
+SuperCopa - Bahia
+Recopa - Santos
+Mundial - Santos
+Copa Do Mundo - Portugal
+5.0
+Flórida Cup - Santa Cruz
+Estadual - Portuguesa
+Brasileirão Série A - Atlético Mineiro
+Brasileirão Série B - Coritiba
+Copa Do Brasil - Vitória
+Libertadores - São Paulo
+Sul-Americana - Coritiba
+Recopa - Coritiba
+SuperCopa - Vitória
+Mundial - Vitória
+6.0
+Flórida Cup - Coritiba
+Estadual - América Mineiro
+Brasileirão Série A - Coritiba
+Brasileirão Série B - Palmeiras
+Copa Do Brasil - Corinthians
+Libertadores - Red Bull Bragantino
+Sul-Americana - Sport De Recife
+Recopa - Red Bull Bragantino
+SuperCopa - Coritiba
+Mundial - Coritiba
+Copa Do Mundo - Noruega
+7.0
+Flórida Cup - Portuguesa
+Estadual - Internacional
+Brasileirão Série A - Goiás
+Brasileirão Série B - Atlético Goianiense
+Copa Do Brasil - Grêmio
+Libertadores - Fluminense
+Sul-Americana - Criciúma
+Recopa - Fluminense
+SuperCopa - Goiás
+Mundial - Fluminense
+8.0
+Flórida Cup - Vasco
+Estadual - Atlético Paranaense
+Brasileirão Série A - Vitória
+Brasileirão Série B - Chapecoense
+Copa Do Brasil - Santos
+Libertadores - Grêmio
+Sul-Americana - Náutico
+Recopa - Náutico
+SuperCopa - Vitória
+Mundial - Vitória
+Copa Do Mundo - Turquia
+9.0
+Flórida Cup - América Mineiro
+Estadual - Atlético Mineiro
+Quadrangular - Remo
+Brasileirão Série A - Atlético Mineiro
+Brasileirão Série B - Cuiabá
+Copa Do Brasil - Flamengo
+Libertadores - Náutico
+Sul-Americana - Figueirense
+Recopa - Náutico
+Copa União - Ituano
+SuperCopa - Atlético Mineiro
+Mundial - Náutico
+10.0
+Flórida Cup - Coritiba
+Estadual - Ceará
+Brasileirão Série A - Coritiba
+Brasileirão Série B - Sport De Recife
+Copa Do Brasil - Atlético Mineiro
+Libertadores - Ceará
+Sul-Americana - São Paulo
+Recopa - São Paulo
+SuperCopa - Atlético Mineiro
+Mundial - São Paulo
+Copa Do Mundo - Equador
+11.0
+Brasileirão Série A - Paysandu
+Brasileirão Série B - Cruzeiro
+Copa Do Brasil - Fluminense
+Libertadores - Vitória
+Sul-Americana - Fortaleza
+Recopa - Fortaleza
+SuperCopa - Fluminense
+Mundial - Fortaleza
+12.0
+Copa Nacional - Remo
+Brasileirão Série A - Corinthians
+Brasileirão Série B - Fortaleza
+Copa Do Brasil - Sport De Recife
+Libertadores - Flamengo
+Sul-Americana - Vasco
+Recopa - Vasco
+SuperCopa - Corinthians
+Mundial - Corinthians
+Copa Do Mundo - Inglaterra
+13.0
+Copa Nacional - Corinthians
+Brasileirão Série A - Fortaleza
+Brasileirão Série B - Atlético Mineiro
+Copa Do Brasil - Náutico
+Libertadores - Fortaleza
+Sul-Americana - Red Bull Bragantino
+Recopa - Bragantino
+SuperCopa - Fortaleza
+Mundial - Fortaleza
+14.0
+Copa Nacional - Atlético Mineiro
+Brasileirão Série A - Remo
+Brasileirão Série B - Red Bull Bragantino
+Copa Do Brasil - Sport De Recife
+Libertadores - Cruzeiro
+Sul-Americana - Coritiba
+Recopa - Coritiba
+SuperCopa - Remo
+Mundial - Remo
+Copa Do Mundo - Nova Zelândia
+15.0
+Copa Nacional - Goiás
+Brasileirão Série A - Remo
+Brasileirão Série B - Palmeiras
+Copa Do Brasil - Corinthians
+Libertadores - Flamengo
+Sul-Americana - Santos
+Recopa - Flamengo
+SuperCopa - Remo
+Mundial - Flamengo
+16.0
+Copa Nacional - Ceará
+Brasileirão Série A - Flamengo
+Brasileirão Série B - Bahia
+Copa Do Brasil - Corinthians
+Libertadores - São Paulo
+Sul-Americana - Sport De Recife
+Recopa - São Paulo
+SuperCopa - Corinthians
+Mundial - Corinthians
+17.0
+Copa Nacional - Goiás
+Brasileirão Série A - Portuguesa
+Brasileirão Série B - Fortaleza
+Copa Do Brasil - Vasco
+Libertadores - Portuguesa
+Sul-Americana - Internacional
+Recopa - Portuguesa
+SuperCopa - Portuguesa
+Mundial - Portuguesa
+18.0
+Copa Nacional - Atlético Paranaense
+Brasileirão Série A - Corinthians
+Brasileirão Série B - Paysandu
+Copa Do Brasil - Portuguesa
+Libertadores - Vasco
+Sul-Americana - Red Bull Bragantino
+Recopa - Red Bull Bragantino
+SuperCopa - Portuguesa
+Mundial - Bragantino`;
+const D=[];let cur=0;
+raw.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(/^\d+\.0$/.test(l)){cur=parseInt(l);return}
+const i=l.indexOf(" - ");let c=l.slice(0,i).trim(),t=l.slice(i+3).trim();
+if(t==="Bragantino")t="Red Bull Bragantino";if(c==="Estaduais")c="Estadual";D.push({s:cur,c,t})});
+
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const uniq=a=>[...new Set(a)];
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const ALLC=uniq(D.map(x=>x.c));
+const TITLES={};D.filter(x=>x.c!=="Copa Do Mundo").forEach(x=>TITLES[x.t]=(TITLES[x.t]||0)+1);
+const TEAMS=Object.keys(TITLES);
+
+const M={
+ inf:{n:"Modo Infinito",d:"Perguntas sem limite · 3 vidas",lives:3},
+ time:{n:"Contra o Relógio",d:"60 segundos · cada erro tira 3s",lives:0},
+ sudden:{n:"Morte Súbita",d:"Uma vida só. Errou, acabou.",lives:1},
+ ten:{n:"Rodada de 10",d:"10 perguntas · sem eliminação",lives:0},
+ tf:{n:"Verdadeiro ou Falso",d:"Afirmações sobre os campeões · 3 vidas",lives:3,gen:makeTF},
+ titles:{n:"Quem tem mais títulos?",d:"Compare dois times · 3 vidas",lives:3,gen:makeTitles},
+ comp:{n:"Por competição",d:"Escolha um campeonato e treine · 3 vidas",lives:3}
+};
+let mode,score,streak,lives,qn,time,timer,cq,seen=[],over=false,hallS=1,curComp=null;
+
+let total=0,name="",uid="",online=false,synced=-1;
+try{total=+localStorage.getItem("fsb_total")||0;name=localStorage.getItem("fsb_name")||"";uid=localStorage.getItem("fsb_uid")||""}catch(e){}
+if(!uid){uid="p"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);try{localStorage.setItem("fsb_uid",uid)}catch(e){}}
+function saveLocal(){try{localStorage.setItem("fsb_total",total)}catch(e){}}
+function refresh(){$("tot").textContent=total;if($("nick").value!==name)$("nick").value=name}
+function setName(){name=$("nick").value.trim().slice(0,16);try{localStorage.setItem("fsb_name",name)}catch(e){}synced=-1}
+function sync(){
+  if(!online||!name||synced===total)return;
+  synced=total;
+  window.FSB_DB.save(uid,{name:name,score:Math.min(total,1000),t:Date.now()}).catch(()=>{synced=-1});
+}
+async function initOnline(){
+  if(!window.FSB_DB||online)return;
+  online=true;
+  try{
+    const v=await window.FSB_DB.getMe(uid);
+    if(v){
+      if(v.score>total){total=v.score;saveLocal()}
+      if(v.name&&!name){name=v.name;try{localStorage.setItem("fsb_name",name)}catch(e){}}
+      synced=v.score===Math.min(total,1000)?total:-1;
+    }
+    refresh();
+  }catch(e){}
+}
+async function openRank(){
+  go("rank");const n=$("rnote"),l=$("rlist");l.textContent="";
+  if(!window.FSB_DB){n.textContent="Ranking indisponível no momento.";return}
+  n.textContent="Carregando...";
+  try{
+    const rows=await window.FSB_DB.top();
+    n.textContent="Top 50 jogadores.";
+    if(!rows.length)l.textContent="Ainda ninguém pontuou.";
+    rows.forEach((x,i)=>{
+      const r=document.createElement("div");r.className="row"+(x.id===uid?" mine":"");
+      const a=document.createElement("span");a.textContent=(i+1)+"º  "+String(x.name||"Jogador").slice(0,16);
+      const b=document.createElement("b");b.textContent=Number(x.score)||0;
+      r.append(a,b);l.appendChild(r);
+    });
+  }catch(e){n.textContent="Não foi possível carregar o ranking."}
+}
+function buildHome(){$("modes").innerHTML=Object.keys(M).map(k=>'<button class="mode" onclick="start(\''+k+'\')"><div><b>'+M[k].n+'</b><span>'+M[k].d+'</span></div><em>→</em></button>').join("")+'<button class="mode" onclick="openRank()"><div><b>Ranking geral</b><span>Veja os melhores jogadores</span></div><em>→</em></button><button class="mode" onclick="openHall()"><div><b>Galeria de Campeões</b><span>Consulte por temporada ou por time</span></div><em>→</em></button>'}
+function go(id){["home","game","end","hall","pick","rank"].forEach(x=>$(x).classList.toggle("hide",x!==id));if(id==="home")refresh()}
+function stop(){clearInterval(timer)}
+function start(k){if(k==="comp")openPick();else play(k)}
+function openPick(){go("pick");$("comps").innerHTML=ALLC.map((c,i)=>'<button onclick="play(\'comp\',ALLC['+i+'])">'+c+'</button>').join("")}
+
+function make(cf){
+  const src=cf?D.filter(x=>x.c===cf):D;
+  const d=pick(src),r=cf?(Math.random()<.5?.5:.9):Math.random();
+  const times=D.filter(x=>x.c===d.c&&x.t===d.t);
+  if(r<.35){
+    const won=D.filter(x=>x.s===d.s&&x.t===d.t).map(x=>x.c);
+    return{chips:["Temporada "+d.s+".0"],q:'O <em>'+d.t+'</em> foi campeão de qual campeonato na temporada '+d.s+'.0?',ans:d.c,opts:shuf([d.c,...shuf(ALLC.filter(c=>!won.includes(c))).slice(0,3)])};
+  }
+  if(r<.6&&times.length===1){
+    const others=shuf([...Array(18)].map((_,i)=>i+1).filter(s=>s!==d.s)).slice(0,3);
+    return{chips:[d.c],q:'Em qual temporada o <em>'+d.t+'</em> foi campeão da '+d.c+'?',ans:d.s+".0",opts:shuf([d.s,...others]).map(s=>s+".0")};
+  }
+  let pool=uniq(D.filter(x=>x.c===d.c&&x.t!==d.t).map(x=>x.t));
+  if(pool.length<3)pool=pool.concat(shuf(uniq(D.map(x=>x.t).filter(t=>t!==d.t&&!pool.includes(t)))));
+  return{chips:["Temporada "+d.s+".0",d.c],q:'Quem foi o campeão da <em>'+d.c+'</em> na temporada '+d.s+'.0?',ans:d.t,opts:shuf([d.t,...shuf(pool).slice(0,3)])};
+}
+function makeTF(){
+  const d=pick(D),real=Math.random()<.5;let t=d.t;
+  if(!real){const p=uniq(D.filter(x=>x.c===d.c&&x.t!==d.t).map(x=>x.t));t=p.length?pick(p):pick(TEAMS.filter(x=>x!==d.t))}
+  return{chips:[d.c],q:'Verdadeiro ou falso: o <em>'+t+'</em> foi campeão da '+d.c+' na temporada '+d.s+'.0.',ans:real?"Verdadeiro":"Falso",opts:["Verdadeiro","Falso"]};
+}
+function makeTitles(){
+  let a,b;do{a=pick(TEAMS);b=pick(TEAMS)}while(a===b||TITLES[a]===TITLES[b]);
+  return{chips:["Total de títulos"],q:'Qual time tem mais títulos: <em>'+a+'</em> ou <em>'+b+'</em>?',ans:TITLES[a]>TITLES[b]?a:b,opts:shuf([a,b])};
+}
+function gen(){return M[mode].gen?M[mode].gen():make(curComp)}
+
+function play(m,cf){
+  mode=m;curComp=cf||null;score=0;streak=0;lives=M[m].lives;qn=0;time=60;seen=[];over=false;stop();go("game");
+  if(m==="time")timer=setInterval(()=>{time--;upd();if(time<=0)finish()},1000);
+  nextQ();
+}
+function upd(){
+  $("sc").textContent=score;$("st").textContent=streak;
+  const tot=M[mode].lives;
+  if(mode==="time"){$("l3").textContent="Tempo";$("v3").textContent=Math.max(time,0)+"s";$("pg").style.width=Math.max(time,0)/60*100+"%"}
+  else if(mode==="ten"){$("l3").textContent="Pergunta";$("v3").textContent=Math.min(qn+1,10)+"/10";$("pg").style.width=qn/10*100+"%"}
+  else{const l=Math.max(lives,0);$("l3").textContent="Vidas";$("v3").textContent="●".repeat(l)+"○".repeat(tot-l);$("pg").style.width=l/tot*100+"%"}
+}
+function nextQ(){
+  if(over)return;
+  if(seen.length>150)seen=[];
+  let t=0;do{cq=gen();t++}while(seen.includes(cq.q)&&t<30);seen.push(cq.q);
+  upd();
+  $("chips").innerHTML=cq.chips.map((c,i)=>'<span class="chip'+(i?' w':'')+'">'+c+'</span>').join("")+(curComp&&mode==="comp"?'':'');
+  $("q").innerHTML=cq.q;$("foot").classList.add("hide");
+  const o=$("opts");o.innerHTML="";
+  cq.opts.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.innerHTML='<i>'+"ABCD"[i]+'</i><span></span>';b.lastChild.textContent=t;b.onclick=()=>answer(b,t);o.appendChild(b)});
+}
+function answer(btn,t){
+  if(over)return;
+  const ok=t===cq.ans;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.lastChild.textContent===cq.ans)b.classList.add("ok")});
+  qn++;
+  if(ok){score++;streak++;total++;saveLocal()}else{streak=0;btn.classList.add("no");if(mode==="time")time=Math.max(time-3,0);else if(mode!=="ten")lives--}
+  upd();
+  if(mode==="time"){if(time<=0)return finish();setTimeout(nextQ,650)}
+  else{const last=mode==="ten"?qn>=10:lives<=0;$("next").textContent=last?"Ver resultado":"Próxima";$("next").onclick=last?finish:nextQ;$("foot").classList.remove("hide")}
+}
+function finish(){
+  over=true;stop();go("end");sync();
+  $("fs").textContent="+"+score;
+  $("msg").textContent=M[mode].n+(curComp?" · "+curComp:"")+". Pontuação geral: "+total+". "+(name?"":"Defina seu nome na tela inicial para entrar no ranking.");
+  $("again").onclick=()=>play(mode,curComp);
+}
+function openHall(){
+  go("hall");$("search").value="";
+  $("seasons").innerHTML=[...Array(18)].map((_,i)=>'<button onclick="hallS='+(i+1)+';renderHall()" data-s="'+(i+1)+'">'+(i+1)+'.0</button>').join("");
+  renderHall();
+}
+function renderHall(){
+  const q=norm($("search").value.trim());
+  document.querySelectorAll("#seasons button").forEach(b=>b.classList.toggle("on",!q&&+b.dataset.s===hallS));
+  const rows=q?D.filter(x=>norm(x.t).includes(q)):D.filter(x=>x.s===hallS);
+  $("list").innerHTML=rows.length?rows.map(x=>'<div class="row"><span>'+(q?x.s+'.0 · ':'')+x.c+'</span><b>'+x.t+'</b></div>').join(""):'<p class="center">Nada encontrado.</p>';
+}
+buildHome();refresh();initOnline();window.addEventListener('fsb-db',initOnline);
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app=initializeApp({
+  apiKey:"AIzaSyCdqkpo7zhTva6R3zOka0IGDSzOlNs9sMk",
+  authDomain:"fsb-ranking.firebaseapp.com",
+  projectId:"fsb-ranking",
+  storageBucket:"fsb-ranking.firebasestorage.app",
+  messagingSenderId:"455583227270",
+  appId:"1:455583227270:web:d9a37b907ef4659cf7a007"
+});
+const db=getFirestore(app);
+window.FSB_DB={
+  async getMe(id){const s=await getDoc(doc(db,"ranking",id));return s.exists()?s.data():null},
+  save(id,d){return setDoc(doc(db,"ranking",id),d)},
+  async top(){const s=await getDocs(query(collection(db,"ranking"),orderBy("score","desc"),limit(50)));return s.docs.map(x=>({id:x.id,...x.data()}))}
+};
+window.dispatchEvent(new Event("fsb-db"));
+</script>
+</body>
+</html>
