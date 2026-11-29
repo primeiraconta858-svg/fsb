@@ -2,474 +2,414 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FSB · Fut Soccer Brasil</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fut Soccer Brasil · Bet</title>
 <style>
-:root{--y:#FFD400;--b:#1553d6;--w:#f4f6fa;--bg:#07090d;--panel:#0e121a;--line:#222937;--mut:#8a93a6;--ok:#22c55e;--no:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--y:#ffd400;--b:#1553d6;--b2:#0a2a7a;--bg:#05070b;--p:#0c111a;--l:#1b2433;--m:#8d99ae;--ok:#22c55e;--no:#ef4444;color-scheme:dark}
 *{box-sizing:border-box}
-html{color-scheme:dark}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(21,83,214,.28),transparent 55%),var(--bg);color:var(--w);font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5}
-.app{max-width:640px;margin:0 auto;padding:0 18px 48px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:28px;cursor:pointer}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+.top{background:linear-gradient(180deg,var(--b2),#071a52 70%,var(--bg));position:relative}
+.bar{max-width:1000px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.fsb{font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:2px;background:var(--y);color:#000;padding:0 10px;line-height:1.5;border-radius:3px}
-.brand span{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:600}
-.tag{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-h1,h2,.q,.num{font-family:"Barlow Condensed",Impact,Arial,sans-serif;text-transform:uppercase}
-h1{font-size:3rem;line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:.5px}
-h1 em{font-style:normal;color:var(--y)}
-.lead{color:var(--mut);margin:0 0 28px;max-width:480px}
-.modes{border-top:1px solid var(--line)}
-.mode{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;color:var(--w);border:0;border-bottom:1px solid var(--line);padding:20px 4px;text-align:left;cursor:pointer;font:inherit;transition:padding .15s,background .15s}
-.mode b{display:block;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:1.5rem;text-transform:uppercase;letter-spacing:1px}
-.mode span{color:var(--mut);font-size:.88rem}
-.mode em{font-style:normal;color:var(--y);font-size:1.4rem}
-.mode:hover{background:var(--panel);padding-left:16px}
-.recs{display:flex;gap:32px;margin-top:28px}
-.recs div{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-.recs b{display:block;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:2rem;color:var(--w);letter-spacing:0}
-.stats{display:flex;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
-.stat{flex:1;padding:10px 14px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-.stat+.stat{border-left:1px solid var(--line)}
-.stat b{display:block;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:1.6rem;color:var(--w);letter-spacing:1px;line-height:1.2}
-.prog{height:2px;background:var(--line);margin:14px 0 30px}
-.prog i{display:block;height:100%;background:var(--y);width:100%;transition:width .4s}
-.chips{display:flex;flex-wrap:wrap;gap:6px 0;margin-bottom:10px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:600}
-.chip{color:var(--y)}
-.chip+.chip::before{content:"/";color:var(--mut);margin:0 10px}
-.chip.w{color:var(--mut)}
-.q{font-size:2.1rem;line-height:1.1;margin:0 0 26px;font-weight:700;letter-spacing:.3px}
-.q em{font-style:normal;color:var(--y)}
-.opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:16px;background:var(--panel);color:var(--w);border:1px solid var(--line);border-radius:6px;padding:15px 16px;font:inherit;font-weight:500;font-size:1rem;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
-.opt i{font-style:normal;font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-weight:700;font-size:1.1rem;color:var(--mut);width:18px}
-.opt:hover:not(:disabled){border-color:var(--y);background:#141a25}
-.opt:disabled{cursor:default}
-.opt.ok{border-color:var(--ok);background:rgba(34,197,94,.14)}
-.opt.ok i{color:var(--ok)}
-.opt.no{border-color:var(--no);background:rgba(239,68,68,.14)}
-.opt.no i{color:var(--no)}
-.btn{display:block;width:100%;background:var(--y);color:#000;border:0;border-radius:4px;padding:15px;font:inherit;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;cursor:pointer;margin-top:18px}
-.btn:hover{background:#fff}
-.btn.ghost{background:none;color:var(--w);border:1px solid var(--line);margin-top:10px}
-.btn.ghost:hover{border-color:var(--y);background:none}
-.center{text-align:center}
-.num{font-size:6rem;font-weight:800;color:var(--y);line-height:1;margin:10px 0}
-.hide{display:none}
-h2{font-size:2.2rem;margin:0 0 18px;font-weight:800}
-.seasons{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}
-.seasons button{flex:1 0 42px;background:none;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:7px 0;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
-.seasons button:hover{border-color:var(--y);color:var(--w)}
-.seasons button.on{background:var(--y);border-color:var(--y);color:#000}
-input{width:100%;padding:13px 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--w);font:inherit}
-input:focus{outline:none;border-color:var(--y)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
-.row span{color:var(--mut)}
-.row b{font-weight:600;text-align:right}
-@media(max-width:480px){h1{font-size:2.4rem}.q{font-size:1.7rem}}
-.recs{flex-wrap:wrap;gap:18px 30px}.recs b{font-size:1.6rem}#comps button{flex:1 0 auto;padding:10px 14px}
-.me{display:flex;gap:22px;align-items:flex-end;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px 16px;margin-bottom:24px}.me small{display:block;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.me b{font-family:"Barlow Condensed",Impact,Arial,sans-serif;font-size:2.6rem;color:var(--y);line-height:1}.nick{flex:1}.row.mine{background:rgba(255,212,0,.1)}.row.mine span{color:var(--w)}#rnote{color:var(--mut);font-size:.85rem;margin:0 0 12px}
+.mark{background:var(--y);color:#000;font-weight:900;font-size:1.5rem;letter-spacing:2px;padding:2px 12px;border-radius:6px;transform:skewX(-8deg);box-shadow:0 0 0 3px #fff3}
+.brand b{display:block;letter-spacing:3px;font-size:.95rem}.brand small{color:#cfd9ff;font-size:.65rem;letter-spacing:3px}
+.wallet{display:flex;align-items:center;gap:12px;background:#000a;border:1px solid var(--y);border-radius:999px;padding:6px 18px}
+.wallet small{color:#cfd9ff;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;display:block;text-align:right}
+.wallet b{color:var(--y);font-size:1.45rem;line-height:1}
+.stripe{height:5px;background:repeating-linear-gradient(115deg,var(--y) 0 22px,#fff 22px 30px,var(--b) 30px 52px,#000 52px 60px)}
+.hero{max-width:1000px;margin:0 auto;padding:26px 16px 8px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.05;text-transform:uppercase;letter-spacing:1px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--y)}.hero p{margin:0;color:#cfd9ff;max-width:560px}
+.app{max-width:1000px;margin:0 auto;padding:0 16px 48px}
+.note{color:var(--m);font-size:.75rem;text-align:center;margin:14px 0}
+.notice{background:#ffd40014;border:1px solid #ffd40044;color:#ffe680;border-radius:10px;padding:8px 14px;font-size:.8rem;margin:14px 0}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tabs button,.btn{background:var(--p);color:#fff;border:1px solid var(--l);border-radius:10px;padding:10px 16px;cursor:pointer;transition:.15s}
+.tabs button:hover,.btn:hover:not(:disabled){border-color:var(--y)}
+.tabs button.on{background:var(--y);color:#000;border-color:var(--y);font-weight:800}
+.btn.y{background:linear-gradient(180deg,#ffe033,var(--y));color:#000;font-weight:800;border-color:var(--y);box-shadow:0 4px 0 #b89b00}
+.btn.y:active{transform:translateY(2px);box-shadow:0 2px 0 #b89b00}
+.btn.r{border-color:var(--no);color:#ff8a8a}.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 310px;gap:16px;align-items:start}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#0f1623,var(--p));border:1px solid var(--l);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px #0006}
+.mc{border-left:4px solid var(--b)}
+.m{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.m .t{flex:1;display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}.m .t.r{flex-direction:row-reverse;text-align:right}
+.m .t em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.cr{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.85rem;background:linear-gradient(135deg,var(--b),var(--b2));border:2px solid var(--y);box-shadow:0 0 0 3px #0008}
+.sc{font-size:1.35rem;font-weight:900;color:var(--y);min-width:96px;text-align:center}
+.sc small{display:block;font-size:.62rem;color:var(--m);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.odds{display:grid;gap:8px}
+.odds button{background:linear-gradient(180deg,#1a4fd0,var(--b2));color:#fff;border:1px solid #2b5fe0;border-radius:10px;padding:9px 6px;cursor:pointer;font-size:.8rem;transition:.12s}
+.odds button b{display:block;color:var(--y);font-size:1.15rem}
+.odds button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--y)}
+.odds button.on{background:var(--y);color:#000;border-color:#fff}.odds button.on b{color:#000}
+.odds button:disabled{opacity:.45;cursor:default;transform:none}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--l)}
+td:nth-child(2){text-align:left}th{color:var(--m);font-size:.7rem;text-transform:uppercase;letter-spacing:1px}
+tr.top td:first-child{color:var(--y);font-weight:900}tr.top td{background:#ffd40010}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--l);background:#080c14;color:#fff}
+input:focus,select:focus{outline:none;border-color:var(--y)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.chips{display:flex;gap:6px;margin:8px 0}.chips button{flex:1;padding:7px}
+.sel{padding:8px 0;border-bottom:1px solid var(--l);font-size:.9rem}
+.w{color:var(--ok)}.l{color:var(--no)}.o{color:var(--y)}
+h2{margin:0 0 12px;font-size:1rem;text-transform:uppercase;letter-spacing:2px;color:#fff}
+h2::before{content:"";display:inline-block;width:6px;height:1em;background:var(--y);margin-right:10px;vertical-align:-2px;border-radius:2px}
+h3{margin:18px 0 8px;color:var(--y);font-size:.8rem;letter-spacing:3px;text-transform:uppercase}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#000;border:1px solid var(--y);color:#fff;padding:11px 18px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;max-width:92%;z-index:30;box-shadow:0 8px 24px #000a}
+.toast.s{opacity:1}.hide{display:none}
+a{color:var(--m)}
 </style>
 </head>
 <body>
-<div class="app">
-<nav onclick="go('home');stop()"><div class="brand"><div class="fsb">FSB</div><span>Fut Soccer Brasil</span></div><div class="tag">18 temporadas</div></nav>
-
-<div id="home">
-<h1>Quanto você sabe sobre os <em>campeões</em>?</h1>
-<p class="lead">Teste seu conhecimento sobre todas as taças das 18 temporadas, ou consulte a galeria completa.</p>
-<div class="me"><div><small>Sua pontuação</small><b id="tot">0</b></div><div class="nick"><small>Seu nome no ranking</small><input id="nick" maxlength="16" placeholder="Digite seu apelido" oninput="setName()" onchange="sync()"></div></div>
-<div class="modes" id="modes"></div>
-</div>
-
-<div id="rank" class="hide"><h2>Ranking geral</h2><p id="rnote"></p><div id="rlist"></div><button class="btn ghost" onclick="go('home')">Voltar</button></div>
-
-<div id="pick" class="hide"><h2>Escolha a competição</h2><div class="seasons" id="comps"></div><button class="btn ghost" onclick="go('home')">Voltar</button></div>
-
-<div id="game" class="hide">
-<div class="stats"><div class="stat">Acertos<b id="sc">0</b></div><div class="stat">Sequência<b id="st">0</b></div><div class="stat"><span id="l3"></span><b id="v3"></b></div></div>
-<div class="prog"><i id="pg"></i></div>
-<div class="chips" id="chips"></div>
-<p class="q" id="q"></p>
-<div class="opts" id="opts"></div>
-<div class="hide" id="foot"><button class="btn" id="next" onclick="nextQ()">Próxima</button></div>
-</div>
-
-<div id="end" class="hide center">
-<div class="tag">Fim de jogo</div>
-<div class="num" id="fs"></div><p class="lead" style="margin:0 auto 10px" id="msg"></p>
-<button class="btn" id="again">Jogar de novo</button><button class="btn ghost" onclick="go('home')">Menu</button>
-</div>
-
-<div id="hall" class="hide">
-<h2>Galeria de campeões</h2>
-<input id="search" placeholder="Buscar time ou seleção" oninput="renderHall()">
-<div class="seasons" id="seasons"></div><div id="list"></div>
-<button class="btn ghost" onclick="go('home')">Voltar</button>
-</div>
-</div>
-
+<header class="top">
+  <div class="bar">
+    <div class="brand"><div class="mark">FSB</div><div><b>FUT SOCCER BRASIL</b><small>BET · MOEDAS VIRTUAIS</small></div></div>
+    <div class="wallet"><div><small id="who">Visitante</small></div><b id="coins">—</b></div>
+  </div>
+  <div class="stripe"></div>
+  <div class="hero"><h1>Aposte nos jogos da <em>Fut Soccer Brasil</em></h1><p>Escolha o resultado, monte seu bilhete e acompanhe o ranking. Tudo com moedas virtuais.</p></div>
+</header>
+<main class="app">
+<div class="notice">Moedas fictícias: sem dinheiro real, sem compra e sem saque. Jogue com responsabilidade e só por diversão.</div>
+<div id="auth" class="card hide"><div class="tabs" style="margin-top:0"><button id="aIn" onclick="authMode='in';drawAuth()">Entrar</button><button id="aUp" onclick="authMode='up';drawAuth()">Criar conta</button></div><div id="authForm"></div></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+<p class="note"><a href="#" onclick="logout();return false">Sair da conta</a></p>
+</main>
+<div id="toast" class="toast"></div>
 <script>
-const raw=`1.0
-Copa Volkswagen - Flamengo
-Estaduais - CSA
-Brasileirão Série A - Corinthians
-Brasileirão Série B - Vasco
-Copa Do Brasil - Internacional
-Libertadores - Avai
-Sul-Americana - Santos
-2.0
-Brasileirão Série A - Cruzeiro
-Brasileirão Série B - Portuguesa
-Copa Do Brasil - Cruzeiro
-Libertadores - Figueirense
-Sul-Americana - Chapecoense
-SuperCopa - Cruzeiro
-Recopa - Chapecoense
-Mundial - Chapecoense
-Copa Do Mundo - Polônia
-3.0
-Flórida Cup - Vitória
-Estadual - Santos
-Brasileirão Série A - Vasco
-Brasileirão Série B - Náutico
-Libertadores - Palmeiras
-Sul-Americana - Juventude
-Copa Do Brasil - Santos
-SuperCopa - Santos
-Recopa - Juventude
-Mundial - Santos
-4.0
-Flórida Cup - Internacional
-Estadual - Cruzeiro
-Brasileirão Série A - Goiás
-Brasileirão Série B - São Paulo
-Libertadores - Santos
-Sul-Americana - Atlético Mineiro
-Copa Do Brasil - Bahia
-SuperCopa - Bahia
-Recopa - Santos
-Mundial - Santos
-Copa Do Mundo - Portugal
-5.0
-Flórida Cup - Santa Cruz
-Estadual - Portuguesa
-Brasileirão Série A - Atlético Mineiro
-Brasileirão Série B - Coritiba
-Copa Do Brasil - Vitória
-Libertadores - São Paulo
-Sul-Americana - Coritiba
-Recopa - Coritiba
-SuperCopa - Vitória
-Mundial - Vitória
-6.0
-Flórida Cup - Coritiba
-Estadual - América Mineiro
-Brasileirão Série A - Coritiba
-Brasileirão Série B - Palmeiras
-Copa Do Brasil - Corinthians
-Libertadores - Red Bull Bragantino
-Sul-Americana - Sport De Recife
-Recopa - Red Bull Bragantino
-SuperCopa - Coritiba
-Mundial - Coritiba
-Copa Do Mundo - Noruega
-7.0
-Flórida Cup - Portuguesa
-Estadual - Internacional
-Brasileirão Série A - Goiás
-Brasileirão Série B - Atlético Goianiense
-Copa Do Brasil - Grêmio
-Libertadores - Fluminense
-Sul-Americana - Criciúma
-Recopa - Fluminense
-SuperCopa - Goiás
-Mundial - Fluminense
-8.0
-Flórida Cup - Vasco
-Estadual - Atlético Paranaense
-Brasileirão Série A - Vitória
-Brasileirão Série B - Chapecoense
-Copa Do Brasil - Santos
-Libertadores - Grêmio
-Sul-Americana - Náutico
-Recopa - Náutico
-SuperCopa - Vitória
-Mundial - Vitória
-Copa Do Mundo - Turquia
-9.0
-Flórida Cup - América Mineiro
-Estadual - Atlético Mineiro
-Quadrangular - Remo
-Brasileirão Série A - Atlético Mineiro
-Brasileirão Série B - Cuiabá
-Copa Do Brasil - Flamengo
-Libertadores - Náutico
-Sul-Americana - Figueirense
-Recopa - Náutico
-Copa União - Ituano
-SuperCopa - Atlético Mineiro
-Mundial - Náutico
-10.0
-Flórida Cup - Coritiba
-Estadual - Ceará
-Brasileirão Série A - Coritiba
-Brasileirão Série B - Sport De Recife
-Copa Do Brasil - Atlético Mineiro
-Libertadores - Ceará
-Sul-Americana - São Paulo
-Recopa - São Paulo
-SuperCopa - Atlético Mineiro
-Mundial - São Paulo
-Copa Do Mundo - Equador
-11.0
-Brasileirão Série A - Paysandu
-Brasileirão Série B - Cruzeiro
-Copa Do Brasil - Fluminense
-Libertadores - Vitória
-Sul-Americana - Fortaleza
-Recopa - Fortaleza
-SuperCopa - Fluminense
-Mundial - Fortaleza
-12.0
-Copa Nacional - Remo
-Brasileirão Série A - Corinthians
-Brasileirão Série B - Fortaleza
-Copa Do Brasil - Sport De Recife
-Libertadores - Flamengo
-Sul-Americana - Vasco
-Recopa - Vasco
-SuperCopa - Corinthians
-Mundial - Corinthians
-Copa Do Mundo - Inglaterra
-13.0
-Copa Nacional - Corinthians
-Brasileirão Série A - Fortaleza
-Brasileirão Série B - Atlético Mineiro
-Copa Do Brasil - Náutico
-Libertadores - Fortaleza
-Sul-Americana - Red Bull Bragantino
-Recopa - Bragantino
-SuperCopa - Fortaleza
-Mundial - Fortaleza
-14.0
-Copa Nacional - Atlético Mineiro
-Brasileirão Série A - Remo
-Brasileirão Série B - Red Bull Bragantino
-Copa Do Brasil - Sport De Recife
-Libertadores - Cruzeiro
-Sul-Americana - Coritiba
-Recopa - Coritiba
-SuperCopa - Remo
-Mundial - Remo
-Copa Do Mundo - Nova Zelândia
-15.0
-Copa Nacional - Goiás
-Brasileirão Série A - Remo
-Brasileirão Série B - Palmeiras
-Copa Do Brasil - Corinthians
-Libertadores - Flamengo
-Sul-Americana - Santos
-Recopa - Flamengo
-SuperCopa - Remo
-Mundial - Flamengo
-16.0
-Copa Nacional - Ceará
-Brasileirão Série A - Flamengo
-Brasileirão Série B - Bahia
-Copa Do Brasil - Corinthians
-Libertadores - São Paulo
-Sul-Americana - Sport De Recife
-Recopa - São Paulo
-SuperCopa - Corinthians
-Mundial - Corinthians
-17.0
-Copa Nacional - Goiás
-Brasileirão Série A - Portuguesa
-Brasileirão Série B - Fortaleza
-Copa Do Brasil - Vasco
-Libertadores - Portuguesa
-Sul-Americana - Internacional
-Recopa - Portuguesa
-SuperCopa - Portuguesa
-Mundial - Portuguesa
-18.0
-Copa Nacional - Atlético Paranaense
-Brasileirão Série A - Corinthians
-Brasileirão Série B - Paysandu
-Copa Do Brasil - Portuguesa
-Libertadores - Vasco
-Sul-Americana - Red Bull Bragantino
-Recopa - Red Bull Bragantino
-SuperCopa - Portuguesa
-Mundial - Bragantino`;
-const D=[];let cur=0;
-raw.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(/^\d+\.0$/.test(l)){cur=parseInt(l);return}
-const i=l.indexOf(" - ");let c=l.slice(0,i).trim(),t=l.slice(i+3).trim();
-if(t==="Bragantino")t="Red Bull Bragantino";if(c==="Estaduais")c="Estadual";D.push({s:cur,c,t})});
-
-const $=id=>document.getElementById(id);
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-const uniq=a=>[...new Set(a)];
-const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const ALLC=uniq(D.map(x=>x.c));
-const TITLES={};D.filter(x=>x.c!=="Copa Do Mundo").forEach(x=>TITLES[x.t]=(TITLES[x.t]||0)+1);
-const TEAMS=Object.keys(TITLES);
-
-const M={
- inf:{n:"Modo Infinito",d:"Perguntas sem limite · 3 vidas",lives:3},
- time:{n:"Contra o Relógio",d:"60 segundos · cada erro tira 3s",lives:0},
- sudden:{n:"Morte Súbita",d:"Uma vida só. Errou, acabou.",lives:1},
- ten:{n:"Rodada de 10",d:"10 perguntas · sem eliminação",lives:0},
- tf:{n:"Verdadeiro ou Falso",d:"Afirmações sobre os campeões · 3 vidas",lives:3,gen:makeTF},
- titles:{n:"Quem tem mais títulos?",d:"Compare dois times · 3 vidas",lives:3,gen:makeTitles},
- comp:{n:"Por competição",d:"Escolha um campeonato e treine · 3 vidas",lives:3}
-};
-let mode,score,streak,lives,qn,time,timer,cq,seen=[],over=false,hallS=1,curComp=null;
-
-let total=0,name="",uid="",online=false,synced=-1;
-try{total=+localStorage.getItem("fsb_total")||0;name=localStorage.getItem("fsb_name")||"";uid=localStorage.getItem("fsb_uid")||""}catch(e){}
-if(!uid){uid="p"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);try{localStorage.setItem("fsb_uid",uid)}catch(e){}}
-function saveLocal(){try{localStorage.setItem("fsb_total",total)}catch(e){}}
-function refresh(){$("tot").textContent=total;if($("nick").value!==name)$("nick").value=name}
-function setName(){name=$("nick").value.trim().slice(0,16);try{localStorage.setItem("fsb_name",name)}catch(e){}synced=-1}
-function sync(){
-  if(!online||!name||synced===total)return;
-  synced=total;
-  window.FSB_DB.save(uid,{name:name,score:Math.min(total,1000),t:Date.now()}).catch(()=>{synced=-1});
+/* ================= Bet online (Firebase Auth + Firestore) ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DR={};
+let DB={matches:[],bets:[],u:{},adminUid:''},me='',meId='',tabNow='g',mode='s',slip=[],admTab='j',authMode='in';
+let F,A,auth,db,ready=false,registering=false,unsubs=[],betUn=null,settling=false,rt=0;
+const K=m=>m.gh>m.ga?0:m.gh===m.ga?1:2,NK=['Casa','Empate','Fora'];
+const crest=n=>`<i class="cr">${esc(String(n).trim().slice(0,2).toUpperCase())}</i>`;
+const find=id=>DB.matches.find(m=>m.id===id);
+const coins=()=>DB.u[meId]?DB.u[meId].coins:0;
+const isAdmin=()=>!!meId&&DB.adminUid===meId;
+const mref=id=>F.doc(db,'matches',String(id));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),3200)}
+function modal(t,pw,fn){
+  const o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML='<div class="card" style="max-width:340px;width:100%"><p></p>'+(pw?'<input type="password" id="aP" placeholder="Sua senha" autocomplete="current-password">':'')+'<div class="row2"><button class="btn" id="aN">Cancelar</button><button class="btn y" id="aY">Confirmar</button></div></div>';
+  o.querySelector('p').textContent=t;document.body.appendChild(o);
+  o.querySelector('#aN').onclick=()=>o.remove();
+  o.querySelector('#aY').onclick=async()=>{if(pw&&!(await reauth(o.querySelector('#aP').value)))return;o.remove();fn()};
 }
-async function initOnline(){
-  if(!window.FSB_DB||online)return;
-  online=true;
-  try{
-    const v=await window.FSB_DB.getMe(uid);
-    if(v){
-      if(v.score>total){total=v.score;saveLocal()}
-      if(v.name&&!name){name=v.name;try{localStorage.setItem("fsb_name",name)}catch(e){}}
-      synced=v.score===Math.min(total,1000)?total:-1;
-    }
-    refresh();
-  }catch(e){}
+const ask=(t,fn)=>modal(t,false,fn),askPw=(t,fn)=>modal(t,true,fn);
+function authErr(e){
+  const c=e&&e.code||'';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return'Dados incorretos.';
+  if(c==='auth/too-many-requests')return'Muitas tentativas. Aguarde um pouco e tente de novo.';
+  if(c==='auth/weak-password')return'Senha fraca. Use mínimo 8 caracteres, com letras e números.';
+  if(c==='auth/email-already-in-use')return'Não foi possível criar a conta com esses dados.';
+  if(c==='auth/network-request-failed')return'Sem conexão com a internet.';
+  if(c==='permission-denied'||/permission/i.test(e&&e.message||''))return'Sem permissão para essa ação.';
+  return'Erro: '+(c||e.message||'tente de novo');
 }
-async function openRank(){
-  go("rank");const n=$("rnote"),l=$("rlist");l.textContent="";
-  if(!window.FSB_DB){n.textContent="Ranking indisponível no momento.";return}
-  n.textContent="Carregando...";
+async function reauth(pw){try{await A.reauthenticateWithCredential(auth.currentUser,A.EmailAuthProvider.credential(auth.currentUser.email,pw));return true}catch(e){toast(authErr(e));return false}}
+function normEmail(v){v=String(v).trim();if(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v))return v.toLowerCase();const d=v.replace(/\D/g,'');return(!/[a-z@]/i.test(v)&&d.length>=10&&d.length<=13)?d+'@fsb-tel.app':''}
+const strong=p=>String(p).length>=8&&/[a-zA-Z]/.test(p)&&/\d/.test(p);
+const maskE=e=>e.endsWith('@fsb-tel.app')?'***'+e.slice(-16,-12):e.slice(0,2)+'***@'+e.split('@')[1];
+
+/* ---------- conexão e dados em tempo real ---------- */
+function init(){
+  if(ready||!window.FB)return;ready=true;({F,A,auth,db}=window.FB);
+  A.onAuthStateChanged(auth,u=>{meId=u?u.uid:'';listen()});
+}
+function listen(){
+  unsubs.forEach(f=>f());unsubs=[];if(betUn)betUn();betUn=null;
+  DB={matches:[],bets:[],u:{},adminUid:''};me='';slip=[];
+  if(!meId){rr(1);return}
+  const sn=(q,fn)=>unsubs.push(F.onSnapshot(q,fn,e=>{if(e.code==='permission-denied')toast('Sem permissão para ler os dados.')}));
+  sn(F.doc(db,'config','admin'),s=>{DB.adminUid=s.exists()?s.data().uid:'';watchBets();rr(1)});
+  sn(F.collection(db,'matches'),s=>{DB.matches=s.docs.map(d=>d.data());rr()});
+  sn(F.collection(db,'users'),s=>{
+    DB.u={};s.docs.forEach(d=>DB.u[d.id]=d.data());
+    me=DB.u[meId]?DB.u[meId].name:'';
+    if(!me&&!registering&&s.docs.length){toast('Sua conta foi removida pelo administrador.');A.signOut(auth)}
+    rr(1);
+  });
+  watchBets();
+}
+function watchBets(){
+  if(!meId)return;if(betUn)betUn();
+  const q=isAdmin()?F.collection(db,'bets'):F.query(F.collection(db,'bets'),F.where('uid','==',meId));
+  betUn=F.onSnapshot(q,s=>{DB.bets=s.docs.map(d=>({...d.data(),_id:d.id}));rr();if(isAdmin())settle()},()=>{});
+}
+function rr(now){
+  clearTimeout(rt);
+  const go=()=>{
+    const a=document.activeElement;if(!now&&a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.closest&&a.closest('#view'))return;
+    render();
+  };
+  now?go():rt=setTimeout(go,80);
+}
+
+/* ---------- contas ---------- */
+function drawAuth(){
+  $('#aIn').classList.toggle('on',authMode==='in');$('#aUp').classList.toggle('on',authMode==='up');
+  $('#authForm').innerHTML=authMode==='in'
+    ?`<div class="row2"><input id="li" placeholder="E-mail ou celular" autocomplete="username"><input id="lp" type="password" placeholder="Senha" autocomplete="current-password"></div><button class="btn y" style="width:100%" onclick="login()">Entrar</button>`
+    :`<div class="row2"><input id="rn" maxlength="16" placeholder="Apelido (2 a 16)"><input id="ri" placeholder="E-mail ou celular"><input id="rp" type="password" placeholder="Senha (mín. 8, letras e números)" autocomplete="new-password"><input id="rp2" type="password" placeholder="Repita a senha" autocomplete="new-password"></div><button class="btn y" style="width:100%" onclick="register()">Criar conta</button>`;
+}
+async function register(){
+  if(!ready)return toast('Sem conexão com o servidor.');
+  const n=$('#rn').value.trim(),e=normEmail($('#ri').value),p=$('#rp').value;
+  if(!/^[\p{L}\p{N}_. -]{2,16}$/u.test(n))return toast('Apelido: 2 a 16 letras ou números.');
+  if(!e)return toast('Informe um e-mail ou celular válido.');
+  if(p!==$('#rp2').value)return toast('As senhas não conferem.');
+  if(!strong(p))return toast('Senha: mínimo 8 caracteres, com letras e números.');
+  registering=true;
   try{
-    const rows=await window.FSB_DB.top();
-    n.textContent="Top 50 jogadores.";
-    if(!rows.length)l.textContent="Ainda ninguém pontuou.";
-    rows.forEach((x,i)=>{
-      const r=document.createElement("div");r.className="row"+(x.id===uid?" mine":"");
-      const a=document.createElement("span");a.textContent=(i+1)+"º  "+String(x.name||"Jogador").slice(0,16);
-      const b=document.createElement("b");b.textContent=Number(x.score)||0;
-      r.append(a,b);l.appendChild(r);
+    const c=await A.createUserWithEmailAndPassword(auth,e,p);
+    const dup=await F.getDocs(F.query(F.collection(db,'users'),F.where('name','==',n)));
+    if(!dup.empty){await c.user.delete();toast('Esse apelido já está em uso.');return}
+    await F.setDoc(F.doc(db,'users',c.user.uid),{name:n,coins:1000,t:Date.now()});
+    toast('Conta criada! Você começa com 1000 moedas.');
+  }catch(err){toast(authErr(err))}finally{registering=false}
+}
+async function login(){
+  if(!ready)return toast('Sem conexão com o servidor.');
+  const e=normEmail($('#li').value);if(!e)return toast('Dados incorretos.');
+  try{await A.signInWithEmailAndPassword(auth,e,$('#lp').value)}catch(err){toast(authErr(err))}
+}
+function logout(){if(ready)A.signOut(auth)}
+async function changePw(){
+  const n=$('#cp1').value;
+  if(n!==$('#cp2').value)return toast('As senhas novas não conferem.');
+  if(!strong(n))return toast('Senha: mínimo 8 caracteres, com letras e números.');
+  if(!(await reauth($('#cp0').value)))return;
+  try{await A.updatePassword(auth.currentUser,n);toast('Senha alterada.');vBets()}catch(e){toast(authErr(e))}
+}
+const pwCard=()=>`<div class="card"><h2>Segurança da conta</h2><div class="row2"><input id="cp0" type="password" placeholder="Senha atual" autocomplete="current-password"><input id="cp1" type="password" placeholder="Nova senha" autocomplete="new-password"><input id="cp2" type="password" placeholder="Repita a nova senha" autocomplete="new-password"></div><button class="btn" onclick="changePw()">Trocar senha</button></div>`;
+
+/* ---------- telas do jogador ---------- */
+function render(){
+  const gate=!meId&&tabNow!=='a';
+  $('#auth').classList.toggle('hide',!gate);if(gate)drawAuth();
+  $('#who').textContent=me||'Visitante';$('#coins').textContent=meId?coins():'—';
+  const tabs=meId?[['g','Jogos'],['b','Minhas apostas'],['r','Ranking']].concat(isAdmin()||!DB.adminUid?[['a','Admin']]:[]):[['g','Entrar']];
+  if(!tabs.some(t=>t[0]===tabNow))tabNow='g';
+  $('#tabs').innerHTML=tabs.map(([k,n])=>`<button class="${tabNow===k?'on':''}" onclick="tab('${k}')">${n}</button>`).join('');
+  if(!meId){$('#view').innerHTML=ready?'':'<div class="card">Conectando ao servidor...</div>';return}
+  ({g:vGames,b:vBets,r:vRank,a:vAdmin})[tabNow]();
+}
+function tab(k){tabNow=k;render()}
+function vGames(){
+  const ms=DB.matches.slice().sort((a,b)=>String(a.round).localeCompare(String(b.round),undefined,{numeric:true})||a.id-b.id);
+  if(!ms.length){$('#view').innerHTML='<div class="card">Nenhum jogo cadastrado ainda. A administração lança os jogos da liga.</div>';return}
+  let html='<div class="grid"><div>',last=null;
+  ms.forEach(m=>{
+    if(m.round!==last){html+=`<h3>Rodada ${esc(m.round)}</h3>`;last=m.round}
+    const sel=slip.find(x=>x.mid===m.id),open=m.st==='open';
+    const mid=m.st==='done'?`${m.gh} x ${m.ga}<small>Encerrado</small>`:m.st==='void'?`x<small>Cancelado</small>`:`x<small>${open?'Apostas abertas':'Apostas fechadas'}</small>`;
+    html+=`<div class="card mc"><div class="m"><span class="t">${crest(m.h)}<em>${esc(m.h)}</em></span><span class="sc">${mid}</span><span class="t r">${crest(m.a)}<em>${esc(m.a)}</em></span></div>
+    <div class="odds" style="grid-template-columns:repeat(${m.o.filter(x=>x!==null).length},1fr)">${[0,1,2].filter(k=>m.o[k]!==null).map(k=>`<button ${open?'':'disabled'} class="${sel&&sel.k===k?'on':''}" onclick="pick(${m.id},${k})">${NK[k]}<b>${(+m.o[k]).toFixed(2)}</b></button>`).join('')}</div></div>`;
+  });
+  html+=`</div><div class="card" style="height:fit-content"><h2>Bilhete</h2><div id="slip"></div></div></div>`;
+  $('#view').innerHTML=html;drawSlip();
+}
+function pick(id,k){
+  const m=find(id);if(!m||m.o[k]===null||m.st!=='open')return;
+  const j=slip.findIndex(x=>x.mid===id);
+  if(j>=0&&slip[j].k===k)slip.splice(j,1);else if(j>=0)slip[j].k=k;else slip.push({mid:id,k});
+  vGames();
+}
+function drawSlip(){
+  const e=$('#slip');if(!e)return;
+  if(!slip.length){e.innerHTML='<p style="color:var(--m)">Toque em uma odd para montar seu bilhete.</p>';return}
+  e.innerHTML=slip.map(x=>{const m=find(x.mid);return`<div class="sel">${esc(m.h)} x ${esc(m.a)}<br><small style="color:var(--m)">${NK[x.k]}</small> <b class="o" style="float:right">${(+m.o[x.k]).toFixed(2)}</b></div>`}).join('')+
+  `<div class="chips"><button class="btn" style="${mode==='s'?'border-color:var(--y)':''}" onclick="mode='s';drawSlip()">Simples</button><button class="btn" style="${mode==='m'?'border-color:var(--y)':''}" onclick="mode='m';drawSlip()">Múltipla</button></div>
+  <input type="number" id="stake" min="1" value="${window._st||50}" oninput="window._st=this.value;calc()">
+  <div class="chips">${[10,50,100].map(v=>`<button class="btn" onclick="setSt(${v})">${v}</button>`).join('')}<button class="btn" onclick="setSt(coins())">Tudo</button></div>
+  <p style="margin:6px 0;color:var(--m)">Odd: <b id="tod" class="o"></b><br>Retorno: <b id="tret" class="o"></b></p>
+  <button class="btn y" id="betBtn" style="width:100%" onclick="place()">Apostar</button>`;
+  calc();
+}
+function setSt(v){window._st=Math.floor(v);drawSlip()}
+function calc(){
+  const st=Math.floor(+$('#stake').value)||0,od=slip.map(x=>+find(x.mid).o[x.k]);
+  if(mode==='m'){const t=od.reduce((a,b)=>a*b,1);$('#tod').textContent=t.toFixed(2);$('#tret').textContent=Math.round(st*t)+' moedas'}
+  else{$('#tod').textContent=od.length+' apostas';$('#tret').textContent=Math.round(od.reduce((a,b)=>a+st*b,0))+' (custo '+st*od.length+')'}
+}
+async function place(){
+  const st=Math.floor(+$('#stake').value)||0;
+  if(st<1)return toast('Valor mínimo: 1 moeda.');
+  if(mode==='m'&&slip.length<2)return toast('Múltipla exige 2 ou mais jogos.');
+  if(slip.some(x=>find(x.mid).st!=='open'))return toast('Há jogo com apostas fechadas no bilhete.');
+  const cost=mode==='m'?st:st*slip.length;
+  if(cost>coins())return toast('Saldo insuficiente.');
+  $('#betBtn').disabled=true;
+  try{
+    const b=F.writeBatch(db);
+    b.set(F.doc(F.collection(db,'bets')),{id:Date.now(),uid:meId,name:me,mode,stake:st,cost,sels:slip.map(x=>({mid:x.mid,k:x.k})),t:F.serverTimestamp(),st:'open'});
+    b.update(F.doc(db,'users',meId),{coins:F.increment(-cost)});
+    await b.commit();slip=[];toast('Aposta feita!');
+  }catch(e){toast('Não foi possível apostar. '+authErr(e))}
+  vGames();
+}
+function vBets(){
+  const l=DB.bets.filter(b=>b.uid===meId).sort((a,b)=>b.id-a.id).slice(0,40);
+  $('#view').innerHTML='<div class="card"><h2>Minhas apostas</h2>'+(l.length?l.map(b=>{
+    const p=b.paid||0;
+    return`<div class="sel"><b class="${b.st==='win'?'w':b.st==='loss'?'l':'o'}">${b.st==='win'?'GANHOU +'+(p-b.cost)+' (recebeu '+p+')':b.st==='refund'?'ANULADA (devolvido '+p+')':b.st==='loss'?'PERDEU -'+b.cost:'EM ABERTO'}</b> · ${b.mode==='m'?'Múltipla':'Simples'} · ${b.stake} moedas${b.mode==='s'&&b.sels.length>1?' por jogo':''}<br><small style="color:var(--m)">${b.sels.map(x=>{const m=find(x.mid);return m?esc(m.h)+' x '+esc(m.a)+' ('+NK[x.k]+')'+(m.st==='done'?' '+m.gh+'x'+m.ga:''):'jogo removido'}).join(' | ')}</small></div>`}).join(''):'<p style="color:var(--m)">Você ainda não apostou.</p>')+'</div>'+pwCard();
+}
+function vRank(){
+  const l=Object.values(DB.u).sort((a,b)=>b.coins-a.coins);
+  $('#view').innerHTML='<div class="card"><h2>Ranking de moedas</h2>'+(l.length?`<table><tr><th>#</th><th>Jogador</th><th>Moedas</th></tr>${l.map((u,i)=>`<tr class="${i<3?'top':''}"><td>${i+1}</td><td>${esc(u.name)}</td><td><b>${u.coins}</b></td></tr>`).join('')}</table>`:'<p style="color:var(--m)">Ninguém jogou ainda.</p>')+'</div>';
+}
+
+/* ---------- liquidação (feita pelo admin) ---------- */
+async function settle(){
+  if(!isAdmin()||settling)return 0;
+  const ups=[];let paid=0;
+  DB.bets.filter(b=>b.st==='open'&&b.t&&b.t.toMillis).forEach(b=>{
+    const res=b.sels.map(x=>{
+      const m=find(x.mid);if(!m||(m.st!=='done'&&m.st!=='void'))return{p:1};
+      const k=m.st==='done'?K(m):-1,late=m.closedAt&&b.t.toMillis()>m.closedAt+5000;
+      if(m.st==='void'||late||(m.o[1]===null&&k===1))return{v:1};
+      return{w:k===x.k,o:+m.o[x.k]};
     });
-  }catch(e){n.textContent="Não foi possível carregar o ranking."}
+    const pend=res.some(r=>r.p);let p,s;
+    if(b.mode==='m'){
+      if(res.some(r=>r.w===false)){p=0;s='loss'}
+      else if(pend)return;
+      else{const vl=res.filter(r=>!r.v);p=Math.round(b.stake*vl.reduce((a,r)=>a*r.o,1));s=vl.length?'win':'refund'}
+    }else{
+      if(pend)return;
+      p=Math.round(res.reduce((a,r)=>a+(r.v?b.stake:r.w?b.stake*r.o:0),0));
+      s=res.some(r=>r.w)?'win':p>0?'refund':'loss';
+    }
+    ups.push({b,s,p});paid+=p;
+  });
+  if(!ups.length)return 0;
+  settling=true;
+  try{
+    for(let i=0;i<ups.length;i+=150){
+      const wb=F.writeBatch(db);
+      ups.slice(i,i+150).forEach(({b,s,p})=>{
+        wb.update(F.doc(db,'bets',b._id),{st:s,paid:p});
+        if(p>0)wb.update(F.doc(db,'users',b.uid),{coins:F.increment(p)});
+      });
+      await wb.commit();
+    }
+    toast('Apostas liquidadas. Pago: '+paid+' moedas.');
+  }catch(e){toast('Falha ao pagar: '+authErr(e))}
+  settling=false;return paid;
 }
-function buildHome(){$("modes").innerHTML=Object.keys(M).map(k=>'<button class="mode" onclick="start(\''+k+'\')"><div><b>'+M[k].n+'</b><span>'+M[k].d+'</span></div><em>→</em></button>').join("")+'<button class="mode" onclick="openRank()"><div><b>Ranking geral</b><span>Veja os melhores jogadores</span></div><em>→</em></button><button class="mode" onclick="openHall()"><div><b>Galeria de Campeões</b><span>Consulte por temporada ou por time</span></div><em>→</em></button>'}
-function go(id){["home","game","end","hall","pick","rank"].forEach(x=>$(x).classList.toggle("hide",x!==id));if(id==="home")refresh()}
-function stop(){clearInterval(timer)}
-function start(k){if(k==="comp")openPick();else play(k)}
-function openPick(){go("pick");$("comps").innerHTML=ALLC.map((c,i)=>'<button onclick="play(\'comp\',ALLC['+i+'])">'+c+'</button>').join("")}
 
-function make(cf){
-  const src=cf?D.filter(x=>x.c===cf):D;
-  const d=pick(src),r=cf?(Math.random()<.5?.5:.9):Math.random();
-  const times=D.filter(x=>x.c===d.c&&x.t===d.t);
-  if(r<.35){
-    const won=D.filter(x=>x.s===d.s&&x.t===d.t).map(x=>x.c);
-    return{chips:["Temporada "+d.s+".0"],q:'O <em>'+d.t+'</em> foi campeão de qual campeonato na temporada '+d.s+'.0?',ans:d.c,opts:shuf([d.c,...shuf(ALLC.filter(c=>!won.includes(c))).slice(0,3)])};
+/* ---------- administração ---------- */
+function vAdmin(){
+  const v=$('#view');
+  if(!DB.adminUid){v.innerHTML=`<div class="card"><h2>Ativar o admin</h2><p style="color:var(--m)">Para você ser o administrador, crie no Firebase (Firestore Database → Dados) a coleção <b>config</b>, com o documento <b>admin</b> e o campo <b>uid</b> (texto) com este valor:</p><textarea rows="2" readonly>${esc(meId)}</textarea><p style="color:var(--m)">Depois recarregue o site. Só esse UID poderá criar jogos, lançar resultados e pagar apostas.</p></div>`;return}
+  if(!isAdmin()){v.innerHTML='<div class="card">Área restrita à administração.</div>';return}
+  const tabs=[['j','Jogos'],['p','Jogadores']];
+  let h=`<div class="tabs">${tabs.map(([k,n])=>`<button class="${admTab===k?'on':''}" onclick="admTab='${k}';vAdmin()">${n}</button>`).join('')}</div>`;
+  if(admTab==='p'){
+    h+=`<div class="card"><h2>Jogadores</h2>${Object.entries(DB.u).map(([id,u])=>`<div class="sel"><b>${esc(u.name)}</b> · ${u.coins} moedas${id===meId?' (você)':` <button class="btn r" style="float:right;padding:2px 10px" onclick="delPlayer('${id}')">excluir</button>`}</div>`).join('')||'<p style="color:var(--m)">Nenhum jogador.</p>'}</div>`;
+  }else{
+    const names=[...new Set(DB.matches.flatMap(m=>[m.h,m.a]))];
+    h+=`<div class="card"><h2>Novo jogo</h2><datalist id="tl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+    <div class="row2"><input id="mr" placeholder="Rodada (ex: 1)"><input id="mh" list="tl" placeholder="Time da casa"><input id="ma" list="tl" placeholder="Time de fora"></div>
+    <div class="row2"><input id="o0" type="number" step="0.01" placeholder="Odd Casa"><input id="o1" type="number" step="0.01" placeholder="Odd Empate (pode ser 1.00)"><input id="o2" type="number" step="0.01" placeholder="Odd Fora"></div>
+    <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="nd" style="width:auto"> Sem opção de empate nesta partida</label>
+    <button class="btn y" onclick="addMatch()">Criar jogo</button></div>
+    <div class="card"><h2>Apostas pendentes</h2><p style="color:var(--m);margin:0 0 8px">${DB.bets.filter(b=>b.st==='open').length} em aberto. A liquidação é automática; use o botão se algo ficar pendente.</p><button class="btn" onclick="settle().then(p=>p===0&&toast('Nada para pagar agora.'))">Conferir e pagar pendentes</button></div>
+    <div class="card"><h2>Apagar últimas rodadas</h2><p style="color:var(--m);margin:0 0 8px">Remove jogos e histórico das últimas rodadas já encerradas. Nunca altera o saldo de ninguém.</p><div class="row2"><select id="dn">${[1,2,3,4,5].map(n=>`<option value="${n}">Últimas ${n} rodada${n>1?'s':''}</option>`).join('')}</select><button class="btn r" onclick="delRounds()">Apagar rodadas</button></div></div>`;
+    const rounds=[...new Set(DB.matches.map(m=>m.round))].sort((a,b)=>String(b).localeCompare(String(a),undefined,{numeric:true}));
+    h+=rounds.map(r=>{
+      const ms=DB.matches.filter(m=>m.round===r).sort((a,b)=>a.id-b.id),ids=ms.map(m=>m.id);
+      const bets=DB.bets.filter(b=>b.sels.some(x=>ids.includes(x.mid))),stake=bets.reduce((a,b)=>a+b.cost,0);
+      const pend=ms.filter(m=>m.st!=='done'&&m.st!=='void'),anyOpen=ms.some(m=>m.st==='open'),e=encodeURIComponent(r).replace(/'/g,'%27');
+      return`<div class="card" style="border-color:var(--y)"><h2>Rodada ${esc(r)}</h2>
+      <p style="color:var(--m);margin:0 0 8px">${ms.length} jogos · ${bets.length} apostas · ${stake} moedas apostadas</p>
+      ${pend.length?`<div class="row2"><button class="btn" onclick="roundSt('${e}','${anyOpen?'closed':'open'}')">${anyOpen?'Fechar apostas da rodada':'Reabrir apostas da rodada'}</button><button class="btn y" onclick="finishRound('${e}')">Lançar resultados e pagar a rodada</button></div>`:`<p class="w">Rodada encerrada e paga.</p>${bets.map(b=>`<div class="sel">${esc(b.name)} · ${b.st==='win'?'recebeu '+b.paid:b.st==='refund'?'devolvido '+b.paid:b.st==='loss'?'perdeu '+b.cost:'em aberto'}</div>`).join('')}`}
+      ${ms.map(m=>`<div class="sel"><b>${esc(m.h)} x ${esc(m.a)}</b> <span class="o">[${m.st==='open'?'aberto':m.st==='closed'?'fechado':m.st==='void'?'cancelado':'encerrado '+m.gh+'x'+m.ga}]</span> · odds ${m.o.map(x=>x===null?'sem empate':(+x).toFixed(2)).join(' / ')}
+        ${m.st==='done'||m.st==='void'?'':`<div class="row2"><input id="gh${m.id}" type="number" min="0" placeholder="Gols casa" value="${DR['gh'+m.id]??''}" oninput="DR['gh${m.id}']=this.value"><input id="ga${m.id}" type="number" min="0" placeholder="Gols fora" value="${DR['ga'+m.id]??''}" oninput="DR['ga${m.id}']=this.value"><button class="btn" onclick="setSt2(${m.id},'${m.st==='open'?'closed':'open'}')">${m.st==='open'?'Fechar':'Reabrir'}</button>${m.o[1]!==null&&!DB.bets.some(b=>b.sels.some(x=>x.mid===m.id&&x.k===1))?`<button class="btn" onclick="noDraw(${m.id})">Tirar empate</button>`:''}<button class="btn r" onclick="cancelMatch(${m.id})">Cancelar e devolver</button><button class="btn y" onclick="finish(${m.id})">Lançar resultado</button></div>`}
+        ${DB.bets.some(b=>b.sels.some(x=>x.mid===m.id))?'':`<button class="btn r" style="padding:2px 10px" onclick="delMatch(${m.id})">excluir</button>`}</div>`).join('')}</div>`}).join('');
   }
-  if(r<.6&&times.length===1){
-    const others=shuf([...Array(18)].map((_,i)=>i+1).filter(s=>s!==d.s)).slice(0,3);
-    return{chips:[d.c],q:'Em qual temporada o <em>'+d.t+'</em> foi campeão da '+d.c+'?',ans:d.s+".0",opts:shuf([d.s,...others]).map(s=>s+".0")};
-  }
-  let pool=uniq(D.filter(x=>x.c===d.c&&x.t!==d.t).map(x=>x.t));
-  if(pool.length<3)pool=pool.concat(shuf(uniq(D.map(x=>x.t).filter(t=>t!==d.t&&!pool.includes(t)))));
-  return{chips:["Temporada "+d.s+".0",d.c],q:'Quem foi o campeão da <em>'+d.c+'</em> na temporada '+d.s+'.0?',ans:d.t,opts:shuf([d.t,...shuf(pool).slice(0,3)])};
+  v.innerHTML=h;
 }
-function makeTF(){
-  const d=pick(D),real=Math.random()<.5;let t=d.t;
-  if(!real){const p=uniq(D.filter(x=>x.c===d.c&&x.t!==d.t).map(x=>x.t));t=p.length?pick(p):pick(TEAMS.filter(x=>x!==d.t))}
-  return{chips:[d.c],q:'Verdadeiro ou falso: o <em>'+t+'</em> foi campeão da '+d.c+' na temporada '+d.s+'.0.',ans:real?"Verdadeiro":"Falso",opts:["Verdadeiro","Falso"]};
+async function addMatch(){
+  const r=$('#mr').value.trim(),h=$('#mh').value.trim().slice(0,30),a=$('#ma').value.trim().slice(0,30),nd=$('#nd').checked;
+  const o=[+$('#o0').value,nd?null:+$('#o1').value,+$('#o2').value];
+  if(!r||!h||!a)return toast('Preencha rodada e times.');
+  if(h.toLowerCase()===a.toLowerCase())return toast('Escolha times diferentes.');
+  if(!(o[0]>=1.01)||!(o[2]>=1.01))return toast('Odds de Casa e Fora: 1.01 ou mais.');
+  if(!nd&&!(o[1]>=1))return toast('Odd do empate: 1.00 ou mais (ou marque "sem empate").');
+  const id=Date.now();
+  try{await F.setDoc(mref(id),{id,round:r,h,a,o,st:'open',closedAt:null});toast('Jogo criado.');vAdmin()}catch(e){toast(authErr(e))}
 }
-function makeTitles(){
-  let a,b;do{a=pick(TEAMS);b=pick(TEAMS)}while(a===b||TITLES[a]===TITLES[b]);
-  return{chips:["Total de títulos"],q:'Qual time tem mais títulos: <em>'+a+'</em> ou <em>'+b+'</em>?',ans:TITLES[a]>TITLES[b]?a:b,opts:shuf([a,b])};
+async function setSt2(id,s){try{await F.updateDoc(mref(id),{st:s,closedAt:s==='closed'?Date.now():null})}catch(e){toast(authErr(e))}}
+async function roundSt(e,s){
+  const r=decodeURIComponent(e),b=F.writeBatch(db);
+  DB.matches.filter(m=>m.round===r&&m.st!=='done'&&m.st!=='void').forEach(m=>b.update(mref(m.id),{st:s,closedAt:s==='closed'?Date.now():null}));
+  try{await b.commit();toast(s==='closed'?'Apostas da rodada fechadas.':'Apostas da rodada reabertas.')}catch(e){toast(authErr(e))}
 }
-function gen(){return M[mode].gen?M[mode].gen():make(curComp)}
+async function noDraw(id){const m=find(id);try{await F.updateDoc(mref(id),{o:[m.o[0],null,m.o[2]]});toast('Empate removido deste jogo.')}catch(e){toast(authErr(e))}}
+async function applyResults(list){
+  const wb=F.writeBatch(db);
+  list.forEach(([m,gh,ga])=>{const closedAt=m.closedAt||Date.now();Object.assign(m,{gh,ga,st:'done',closedAt});wb.update(mref(m.id),{gh,ga,st:'done',closedAt})});
+  try{await wb.commit();const p=await settle();toast('Resultado lançado. Pago: '+p+' moedas.')}catch(e){toast(authErr(e))}
+}
+function finish(id){
+  const gh=$('#gh'+id).value,ga=$('#ga'+id).value;
+  if(gh===''||ga===''||+gh<0||+ga<0)return toast('Informe os gols.');
+  ask('Lançar resultado e pagar as apostas? Não dá para desfazer.',()=>applyResults([[find(id),Math.floor(+gh),Math.floor(+ga)]]));
+}
+function finishRound(e){
+  const r=decodeURIComponent(e),ms=DB.matches.filter(m=>m.round===r&&m.st!=='done'&&m.st!=='void');
+  const v=ms.map(m=>[m,$('#gh'+m.id).value,$('#ga'+m.id).value]);
+  if(v.some(x=>x[1]===''||x[2]===''||+x[1]<0||+x[2]<0))return toast('Preencha os gols de todos os jogos da rodada.');
+  ask('Lançar os resultados da rodada e pagar quem ganhou? Não dá para desfazer.',()=>applyResults(v.map(([m,a,b])=>[m,Math.floor(+a),Math.floor(+b)])));
+}
+function cancelMatch(id){
+  ask('Cancelar este jogo e devolver as apostas? Não dá para desfazer.',async()=>{
+    const m=find(id);m.st='void';
+    try{await F.updateDoc(mref(id),{st:'void'});const p=await settle();toast('Jogo cancelado. Devolvido/pago: '+p+' moedas.')}catch(e){toast(authErr(e))}
+  });
+}
+async function delMatch(id){try{await F.deleteDoc(mref(id))}catch(e){toast(authErr(e))}}
+function roundOrder(){const o=[];DB.matches.slice().sort((a,b)=>a.id-b.id).forEach(m=>{if(!o.includes(m.round))o.push(m.round)});return o}
+function delRounds(){
+  const n=+$('#dn').value,rr2=roundOrder().slice(-n);
+  if(!rr2.length)return toast('Não há rodadas para apagar.');
+  const ms=DB.matches.filter(m=>rr2.includes(m.round)),ids=ms.map(m=>m.id);
+  if(ms.some(m=>m.st!=='done'&&m.st!=='void'))return toast('Há jogos sem resultado. Lance o resultado ou cancele o jogo antes.');
+  if(DB.bets.some(b=>b.st==='open'&&b.sels.some(x=>ids.includes(x.mid))))return toast('Há apostas em aberto nessas rodadas.');
+  askPw('Apagar as rodadas '+rr2.join(', ')+'? Os saldos NÃO serão alterados. Digite sua senha.',async()=>{
+    const del=[...ms.map(m=>mref(m.id)),...DB.bets.filter(b=>b.sels.every(x=>ids.includes(x.mid))).map(b=>F.doc(db,'bets',b._id))];
+    try{for(let i=0;i<del.length;i+=150){const wb=F.writeBatch(db);del.slice(i,i+150).forEach(d=>wb.delete(d));await wb.commit()}toast('Rodadas apagadas. Nenhum saldo foi alterado.')}catch(e){toast(authErr(e))}
+  });
+}
+function delPlayer(id){
+  const u=DB.u[id];if(!u)return;
+  if(DB.bets.some(b=>b.uid===id&&b.st==='open'))return toast('O jogador tem apostas em aberto.');
+  askPw('Excluir o jogador '+u.name+'? O saldo e o histórico dele serão removidos. Digite sua senha.',async()=>{
+    const del=[F.doc(db,'users',id),...DB.bets.filter(b=>b.uid===id).map(b=>F.doc(db,'bets',b._id))];
+    try{for(let i=0;i<del.length;i+=150){const wb=F.writeBatch(db);del.slice(i,i+150).forEach(d=>wb.delete(d));await wb.commit()}toast('Jogador excluído.')}catch(e){toast(authErr(e))}
+  });
+}
+window.addEventListener('fsb-db',init);init();
 
-function play(m,cf){
-  mode=m;curComp=cf||null;score=0;streak=0;lives=M[m].lives;qn=0;time=60;seen=[];over=false;stop();go("game");
-  if(m==="time")timer=setInterval(()=>{time--;upd();if(time<=0)finish()},1000);
-  nextQ();
-}
-function upd(){
-  $("sc").textContent=score;$("st").textContent=streak;
-  const tot=M[mode].lives;
-  if(mode==="time"){$("l3").textContent="Tempo";$("v3").textContent=Math.max(time,0)+"s";$("pg").style.width=Math.max(time,0)/60*100+"%"}
-  else if(mode==="ten"){$("l3").textContent="Pergunta";$("v3").textContent=Math.min(qn+1,10)+"/10";$("pg").style.width=qn/10*100+"%"}
-  else{const l=Math.max(lives,0);$("l3").textContent="Vidas";$("v3").textContent="●".repeat(l)+"○".repeat(tot-l);$("pg").style.width=l/tot*100+"%"}
-}
-function nextQ(){
-  if(over)return;
-  if(seen.length>150)seen=[];
-  let t=0;do{cq=gen();t++}while(seen.includes(cq.q)&&t<30);seen.push(cq.q);
-  upd();
-  $("chips").innerHTML=cq.chips.map((c,i)=>'<span class="chip'+(i?' w':'')+'">'+c+'</span>').join("")+(curComp&&mode==="comp"?'':'');
-  $("q").innerHTML=cq.q;$("foot").classList.add("hide");
-  const o=$("opts");o.innerHTML="";
-  cq.opts.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.innerHTML='<i>'+"ABCD"[i]+'</i><span></span>';b.lastChild.textContent=t;b.onclick=()=>answer(b,t);o.appendChild(b)});
-}
-function answer(btn,t){
-  if(over)return;
-  const ok=t===cq.ans;
-  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.lastChild.textContent===cq.ans)b.classList.add("ok")});
-  qn++;
-  if(ok){score++;streak++;total++;saveLocal()}else{streak=0;btn.classList.add("no");if(mode==="time")time=Math.max(time-3,0);else if(mode!=="ten")lives--}
-  upd();
-  if(mode==="time"){if(time<=0)return finish();setTimeout(nextQ,650)}
-  else{const last=mode==="ten"?qn>=10:lives<=0;$("next").textContent=last?"Ver resultado":"Próxima";$("next").onclick=last?finish:nextQ;$("foot").classList.remove("hide")}
-}
-function finish(){
-  over=true;stop();go("end");sync();
-  $("fs").textContent="+"+score;
-  $("msg").textContent=M[mode].n+(curComp?" · "+curComp:"")+". Pontuação geral: "+total+". "+(name?"":"Defina seu nome na tela inicial para entrar no ranking.");
-  $("again").onclick=()=>play(mode,curComp);
-}
-function openHall(){
-  go("hall");$("search").value="";
-  $("seasons").innerHTML=[...Array(18)].map((_,i)=>'<button onclick="hallS='+(i+1)+';renderHall()" data-s="'+(i+1)+'">'+(i+1)+'.0</button>').join("");
-  renderHall();
-}
-function renderHall(){
-  const q=norm($("search").value.trim());
-  document.querySelectorAll("#seasons button").forEach(b=>b.classList.toggle("on",!q&&+b.dataset.s===hallS));
-  const rows=q?D.filter(x=>norm(x.t).includes(q)):D.filter(x=>x.s===hallS);
-  $("list").innerHTML=rows.length?rows.map(x=>'<div class="row"><span>'+(q?x.s+'.0 · ':'')+x.c+'</span><b>'+x.t+'</b></div>').join(""):'<p class="center">Nada encontrado.</p>';
-}
-buildHome();refresh();initOnline();window.addEventListener('fsb-db',initOnline);
+
+render();
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getFirestore,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const app=initializeApp({
-  apiKey:"AIzaSyCdqkpo7zhTva6R3zOka0IGDSzOlNs9sMk",
-  authDomain:"fsb-ranking.firebaseapp.com",
-  projectId:"fsb-ranking",
-  storageBucket:"fsb-ranking.firebasestorage.app",
-  messagingSenderId:"455583227270",
-  appId:"1:455583227270:web:d9a37b907ef4659cf7a007"
-});
-const db=getFirestore(app);
-window.FSB_DB={
-  async getMe(id){const s=await getDoc(doc(db,"ranking",id));return s.exists()?s.data():null},
-  save(id,d){return setDoc(doc(db,"ranking",id),d)},
-  async top(){const s=await getDocs(query(collection(db,"ranking"),orderBy("score","desc"),limit(50)));return s.docs.map(x=>({id:x.id,...x.data()}))}
-};
+import * as F from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import * as A from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyCdqkpo7zhTva6R3zOka0IGDSzOlNs9sMk",authDomain:"fsb-ranking.firebaseapp.com",projectId:"fsb-ranking",storageBucket:"fsb-ranking.firebasestorage.app",messagingSenderId:"455583227270",appId:"1:455583227270:web:d9a37b907ef4659cf7a007"});
+window.FB={F,A,auth:A.getAuth(app),db:F.getFirestore(app)};
 window.dispatchEvent(new Event("fsb-db"));
 </script>
 </body>
